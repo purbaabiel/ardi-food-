@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ardi Food - Menu Pemesanan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            color: #333;
+        }
+
+        header {
+            background: #a83220;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 35px 15px;
+            background: #ffe6c7;
+        }
+
+        .hero h2 {
+            font-size: 27px;
+            color: #96321e;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .menu-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #96321e;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #00000015;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #96321e;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #d35400;
+            font-weight: bold;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #a83220;
+            color: white;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .cart {
+            background: white;
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        .cart h2 {
+            color: #96321e;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding: 13px 0;
+        }
+
+        .quantity button {
+            background: #ffe6c7;
+            color: #96321e;
+            padding: 7px 12px;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 21px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #a83220;
+        }
+
+        .customer {
+            margin-top: 25px;
+        }
+
+        .customer input,
+        .customer textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: Arial;
+        }
+
+        .order-btn {
+            width: 100%;
+            background: #168b48;
+            color: white;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .empty {
+            color: #888;
+            padding: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #a83220;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 500px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ ARDI FOOD</h1>
+    <p>Fresh Food, Delicious Taste!</p>
+</header>
+
+<section class="hero">
+    <h2>Selamat Datang di Ardi Food</h2>
+    <p>Pilih makanan favoritmu dan pesan sekarang!</p>
+</section>
+
+<div class="container">
+
+    <h2 class="menu-title">DAFTAR MENU KAMI</h2>
+
+    <div class="menu" id="menu"></div>
+
+    <section class="cart">
+        <h2>🛒 Keranjang Pesanan</h2>
+
+        <div id="cart-items">
+            <p class="empty">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="total">
+            Total: <span id="total">Rp0</span>
+        </div>
+
+        <div class="customer">
+            <h3>Data Pemesan</h3>
+
+            <input
+                type="text"
+                id="customer-name"
+                placeholder="Masukkan nama Anda"
+            >
+
+            <textarea
+                id="customer-address"
+                placeholder="Masukkan alamat pengantaran"
+                rows="3"
+            ></textarea>
+
+            <button class="order-btn" onclick="orderWhatsApp()">
+                Pesan Sekarang melalui WhatsApp
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 Ardi Food | Terima Kasih Telah Berbelanja!</p>
+</footer>
+
+<script>
+
+    // DAFTAR MENU
+
+    const products = [
+        {
+            id: 1,
+            name: "Nasi Goreng Kuah",
+            price: 35000,
+            description: "Nasi goreng dengan sajian kuah yang nikmat.",
+            image: "image/nasi-goreng.jpg.jpg"
+        },
+        {
+            id: 2,
+            name: "Bakso Ardi",
+            price: 35000,
+            description: "Bakso hangat dengan kuah gurih.",
+            image: "image/bakso.jpg.jpg"
+        },
+        {
+            id: 3,
+            name: "Mie Gomak Roles",
+            price: 35000,
+            description: "Mie gomak khas Batak yang lezat.",
+            image: "image/mie-gomak.jpg.jpg"
+        },
+        {
+            id: 4,
+            name: "Jasjus Steven",
+            price: 35000,
+            description: "Minuman segar untuk menemani makanan.",
+            image: "image/jasjus.jpg.jpg"
+        }
+    ];
+
+    // KERANJANG BELANJA
+
+    let cart = {};
+
+    // MENAMPILKAN MENU
+
+    function displayMenu() {
+        const menu = document.getElementById("menu");
+
+        menu.innerHTML = products.map(product => `
+            <div class="card">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    onerror="this.src='https://placehold.co/600x400?text=Food+Image'"
+                >
+
+                <div class="card-content">
+
+                    <h3>${product.name}</h3>
+
+                    <p>${product.description}</p>
+
+                    <div class="price">
+                        ${formatRupiah(product.price)}
+                    </div>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(${product.id})">
+                        + Tambah Pesanan
+                    </button>
+
+                </div>
+            </div>
+        `).join("");
+    }
+
+    // FORMAT RUPIAH
+
+    function formatRupiah(number) {
+        return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0
+        }).format(number);
+    }
+
+    // MENAMBAHKAN MENU
+
+    function addToCart(id) {
+        if (cart[id]) {
+            cart[id]++;
+        } else {
+            cart[id] = 1;
+        }
+
+        displayCart();
+    }
+
+    // MENGUBAH JUMLAH PESANAN
+
+    function changeQuantity(id, amount) {
+        cart[id] += amount;
+
+        if (cart[id] <= 0) {
+            delete cart[id];
+        }
+
+        displayCart();
+    }
+
+    // MENAMPILKAN KERANJANG
+
+    function displayCart() {
+
+        const cartItems = document.getElementById("cart-items");
+
+        let total = 0;
+        let html = "";
+
+        const selectedProducts = products.filter(
+            product => cart[product.id]
+        );
+
+        if (selectedProducts.length === 0) {
+            cartItems.innerHTML =
+                '<p class="empty">Keranjang masih kosong.</p>';
+
+            document.getElementById("total").textContent =
+                formatRupiah(0);
+
+            return;
+        }
+
+        selectedProducts.forEach(product => {
+
+            const quantity = cart[product.id];
+            const subtotal = product.price * quantity;
+
+            total += subtotal;
+
+            html += `
+                <div class="cart-item">
+
+                    <div>
+                        <strong>${product.name}</strong>
+                        <br>
+                        <small>
+                            ${formatRupiah(product.price)}
+                            x ${quantity}
+                        </small>
+                        <br>
+                        <strong>${formatRupiah(subtotal)}</strong>
+                    </div>
+
+                    <div class="quantity">
+
+                        <button
+                            onclick="changeQuantity(${product.id}, -1)">
+                            -
+                        </button>
+
+                        <strong>${quantity}</strong>
+
+                        <button
+                            onclick="changeQuantity(${product.id}, 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+        });
+
+        cartItems.innerHTML = html;
+
+        document.getElementById("total").textContent =
+            formatRupiah(total);
+    }
+
+    // PEMESANAN MELALUI WHATSAPP
+
+    function orderWhatsApp() {
+
+        const name = document.getElementById(
+            "customer-name"
+        ).value.trim();
+
+        const address = document.getElementById(
+            "customer-address"
+        ).value.trim();
+
+        if (Object.keys(cart).length === 0) {
+            alert("Silakan pilih menu terlebih dahulu!");
+            return;
+        }
+
+        if (!name || !address) {
+            alert("Silakan isi nama dan alamat Anda!");
+            return;
+        }
+
+        let message = "Halo Ardi Food! Saya ingin memesan:%0A%0A";
+
+        let total = 0;
+
+        products.forEach(product => {
+
+            if (cart[product.id]) {
+
+                const quantity = cart[product.id];
+                const subtotal = product.price * quantity;
+
+                total += subtotal;
+
+                message +=
+                    product.name +
+                    " x " + quantity +
+                    " = " + formatRupiah(subtotal) +
+                    "%0A";
+            }
+        });
+
+        message +=
+            "%0ATotal: " + formatRupiah(total);
+
+        message +=
+            "%0A%0ANama: " + encodeURIComponent(name);
+
+        message +=
+            "%0AAlamat: " + encodeURIComponent(address);
+
+        message +=
+            "%0A%0ATerima kasih!";
+
+        // GANTI NOMOR DI BAWAH DENGAN NOMOR WHATSAPP PENJUAL
+        const phoneNumber = "6281536761388";
+
+        const url =
+            "https://wa.me/" + phoneNumber +
+            "?text=" + message;
+
+        window.open(url, "_blank");
+    }
+
+    // JALANKAN WEBSITE
+
+    displayMenu();
+    displayCart();
+
+</script>
+
+</body>
+</html>
